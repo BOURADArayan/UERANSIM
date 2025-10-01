@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ueransim-ue-config
+data:
+  ue.yaml: |
+    supi: {{ .Values.ue.config.supi }}
+    mcc: {{ .Values.ue.config.mcc }}
+    mnc: {{ .Values.ue.config.mnc }}
+    protectionScheme: {{ .Values.ue.config.protectionScheme | default 0 }}
+    homeNetworkPublicKey: {{ .Values.ue.config.homeNetworkPublicKey | default "" }}
+    homeNetworkPublicKeyId: {{ .Values.ue.config.homeNetworkPublicKeyId | default 1 }}
+    routingIndicator: {{ .Values.ue.config.routingIndicator | default "0000" }}
+
+    key: {{ .Values.ue.config.key }}
+    op: {{ .Values.ue.config.op }}
+    opType: {{ .Values.ue.config.opType }}
+    amf: {{ .Values.ue.config.amf }}
+    imei: {{ .Values.ue.config.imei }}
+    imeiSv: {{ .Values.ue.config.imeiSv }}
+
+    tunNetmask: {{ .Values.ue.config.tunNetmask | default "255.255.255.0" }}
+
+    gnbSearchList:
+      {{- range .Values.ue.config.gnbSearchList }}
+      - {{ . }}
+      {{- end }}
+
+    uacAic:
+      mps: {{ .Values.ue.config.uacAic.mps | default false }}
+      mcs: {{ .Values.ue.config.uacAic.mcs | default false }}
+
+    uacAcc:
+      normalClass: {{ .Values.ue.config.uacAcc.normalClass | default 0 }}
+      class11: {{ .Values.ue.config.uacAcc.class11 | default false }}
+      class12: {{ .Values.ue.config.uacAcc.class12 | default false }}
+      class13: {{ .Values.ue.config.uacAcc.class13 | default false }}
+      class14: {{ .Values.ue.config.uacAcc.class14 | default false }}
+      class15: {{ .Values.ue.config.uacAcc.class15 | default false }}
+
+    sessions:
+      {{- range .Values.ue.config.sessions }}
+      - type: {{ .type }}
+        apn: {{ .apn }}
+        slice:
+          sst: {{ .slice.sst }}
+          sd: {{ .slice.sd }}
+      {{- end }}
+
+    configured-nssai:
+      {{- range .Values.ue.config.configuredNssai }}
+      - sst: {{ .sst }}
+        sd: {{ .sd }}
+      {{- end }}
+
+    default-nssai:
+      {{- range .Values.ue.config.defaultNssai }}
+      - sst: {{ .sst }}
+        sd: {{ .sd }}
+      {{- end }}
+
+    integrity:
+      IA1: {{ .Values.ue.config.integrity.IA1 | default true }}
+      IA2: {{ .Values.ue.config.integrity.IA2 | default true }}
+      IA3: {{ .Values.ue.config.integrity.IA3 | default true }}
+
+    ciphering:
+      EA1: {{ .Values.ue.config.ciphering.EA1 | default true }}
+      EA2: {{ .Values.ue.config.ciphering.EA2 | default true }}
+      EA3: {{ .Values.ue.config.ciphering.EA3 | default true }}
+
+    integrityMaxRate:
+      uplink: {{ .Values.ue.config.integrityMaxRate.uplink | default "full" }}
+      downlink: {{ .Values.ue.config.integrityMaxRate.downlink | default "full" }}

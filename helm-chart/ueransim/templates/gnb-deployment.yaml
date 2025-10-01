@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ueransim-gnb
+spec:
+  replicas: {{ .Values.gnb.replicas }}
+  selector:
+    matchLabels:
+      app: ueransim-gnb
+  template:
+    metadata:
+      labels:
+        app: ueransim-gnb
+    spec:
+      containers:
+        - name: gnb
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          command: ["nr-gnb", "-c", "/ueransim/gnb.yaml"]
+          volumeMounts:
+            - name: config
+              mountPath: /ueransim
+      volumes:
+        - name: config
+          configMap:
+            name: ueransim-gnb-config

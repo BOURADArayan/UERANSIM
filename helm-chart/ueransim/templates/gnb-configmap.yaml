@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ueransim-gnb-config
+data:
+  gnb.yaml: |
+    mcc: {{ .Values.gnb.config.mcc }}
+    mnc: {{ .Values.gnb.config.mnc }}
+    nci: {{ .Values.gnb.config.gnbId }}
+    idLength: {{ .Values.gnb.config.idLength | default 32 }}
+    tac: {{ .Values.gnb.config.tac }}
+    
+    linkIp: {{ .Values.gnb.config.linkIp | default "0.0.0.0" }}
+    ngapIp: {{ .Values.gnb.config.ngapIp | default "0.0.0.0" }}
+    gtpIp: {{ .Values.gnb.config.gtpIp | default "0.0.0.0" }}
+
+    amfConfigs:
+      - address: {{ .Values.gnb.config.amfIp }}
+        port: {{ .Values.gnb.config.amfPort | default 38412 }}
+
+    slices:
+      - sst: {{ .Values.gnb.config.sst | default 1 }}
+        sd: {{ .Values.gnb.config.sd }}
+        idLength: {{ .Values.gnb.config.sliceIdLength | default 20 }}
+
+    ignoreStreamIds: true
